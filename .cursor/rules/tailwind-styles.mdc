@@ -1,0 +1,18 @@
+---
+description: Tailwind CSS 스타일링·CSS 스택 제한
+globs: "**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# 스타일 규칙 (Tailwind CSS)
+
+## 반드시 (DO)
+
+- 스타일은 **Tailwind 유틸리티 클래스**로 작성한다.
+- 반복 패턴은 `@apply`보다 **작은 컴포넌트 추출** 또는 **공통 className 조합**을 우선한다.
+- 다크 모드 등이 있으면 프로젝트에 맞는 `dark:` 등 **기존 토큰**을 따른다.
+
+## 하면 안 됨 (DON'T)
+
+- **인라인 `<style>`** 또는 **CSS Modules**로 **전체 스타일 체계**를 바꾸지 않는다. (이미 프로젝트에 혼합이 있으면 사용자 지시를 따른다.)
+- **styled-components**, **Emotion** 등 다른 CSS-in-JS를 **새 표준**으로 도입하지 않는다.

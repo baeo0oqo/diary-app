@@ -1,0 +1,17 @@
+---
+description: Supabase·DB·인증·RLS 패턴
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# 데이터베이스·Supabase
+
+## 반드시 (DO)
+
+- DB 접근·RLS·쿼리는 **Supabase 클라이언트/패턴**에 맞게 작성한다.
+- 서버 전용 키는 **서버 코드**에만 둔다. 클라이언트에는 **anon 키 + RLS** 전제를 지킨다.
+- 인증이 필요한 작업은 **Supabase Auth** 흐름과 일치하게 구현한다.
+
+## 하면 안 됨 (DON'T)
+
+- Supabase 대신 **Prisma 직접 + Postgres**, **Firebase**, **MongoDB** 등으로 **스택을 바꾸는** 코드나 제안을 기본으로 넣지 않는다. (사용자가 명시적으로 요청한 경우만 예외.)

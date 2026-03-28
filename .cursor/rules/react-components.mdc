@@ -1,0 +1,18 @@
+---
+description: React 컴포넌트·서버/클라이언트 경계·"use client"
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# 컴포넌트 규칙
+
+## 반드시 (DO)
+
+- 기본은 **Server Components**를 사용한다.
+- `useState`, `useEffect`, 브라우저 전용 API, 이벤트 핸들러(`onClick` 등)가 필요할 때만 파일 **최상단**에 `"use client"`를 선언한다.
+- 공개 props에는 **명시적 타입**을 둔다.
+- 반복되는 UI는 **작은 컴포넌트로 추출**한다.
+
+## 하면 안 됨 (DON'T)
+
+- 클라이언트 전용 훅·API·이벤트를 **서버 컴포넌트**에 `"use client"` 없이 섞지 않는다.
